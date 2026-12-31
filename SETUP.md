@@ -49,11 +49,12 @@ The live screen needs this too, because it uses the Electron that comes with Jar
 ```powershell
 cd jarvis
 npm ci
+npx install-electron
 pip install -r app/helper/requirements.txt
 npm start
 ```
 
-In the window that opens, go to **Connections** and add your own AI key (for example a Google Gemini key). It is stored encrypted by Windows, outside this folder. Then close the terminal: PocketDesk and left **Ctrl twice** open Jarvis from now on, and it sleeps after 10 minutes without use.
+`npx install-electron` downloads the Electron program itself (over 100 MB). In the window that opens after `npm start`, go to **Connections** and add your own AI key (for example a Google Gemini key). It is stored encrypted by Windows, outside this folder. Then close the terminal: PocketDesk and left **Ctrl twice** open Jarvis from now on, and it sleeps after 10 minutes without use.
 
 PocketDesk finds this folder by itself. Only if you keep Jarvis somewhere else, add `"jarvisDir": "C:\\path\\to\\jarvis"` to `config.json`.
 
@@ -114,7 +115,7 @@ End **Private** mode first if it is on: stopping PocketDesk then locks Windows. 
 ```powershell
 git pull
 cd pocketdesk; npm ci; cd ..
-cd jarvis; npm ci; cd ..
+cd jarvis; npm ci; npx install-electron; cd ..
 ```
 
 Then stop PocketDesk and start it again:
@@ -133,7 +134,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start-phone-access.ps1
 |---|---|
 | The phone cannot open the address | Tailscale must be connected on both, with the same account. The laptop must be on and awake |
 | "Cannot read config file" | A single `\` in `config.json`. Write it twice |
-| "The live screen needs Jarvis installed" | Run `npm ci` in `jarvis` (step 4) |
+| "The live screen needs Jarvis installed" | Run `npm ci` and `npx install-electron` in `jarvis` (step 4) |
 | Jarvis answers that it needs a key | Add one in Jarvis under **Connections** |
 | The microphone button is missing | The browser has no speech recognition. Chrome on Android has it |
 | No icon shortcuts | Remove PocketDesk from the home screen and add it again |

@@ -24,5 +24,5 @@
 ### Good to know when updating
 - PocketDesk now opens on **Home**. To open on Claude as before, move it to the top under **Laptop → Look**.
 - The evening summary is on at 21:00. Change it on the **Today** page.
-- The live screen and the Jarvis tab need `npm ci` once in `jarvis/`. Everything else works without it.
+- The live screen and the Jarvis tab need `npm ci` and `npx install-electron` once in `jarvis/`. Everything else works without it.
 - `config.json` needs no change.

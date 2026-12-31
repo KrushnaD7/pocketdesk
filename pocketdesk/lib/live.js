@@ -70,7 +70,7 @@ export class Live {
   helper() {
     if (this.ready) return this.ready;
     const p = this.paths();
-    if (!p) throw httpErr(409, 'The live screen needs Jarvis installed: run "npm ci" once in the jarvis folder on the laptop', { noLive: true });
+    if (!p) throw httpErr(409, 'The live screen needs Jarvis installed: run "npm ci" and "npx install-electron" once in the jarvis folder on the laptop', { noLive: true });
     const env = { ...process.env, PD_LIVE_DATA: path.join(this.cfg.dataDir, 'live'), PD_LIVE_KOFFI: p.koffi };
     delete env.ELECTRON_RUN_AS_NODE;
     const child = this.spawnFn(p.exe, [path.join(APP_DIR, 'live', 'main.cjs')], { env, windowsHide: true, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });

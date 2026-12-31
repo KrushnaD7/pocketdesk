@@ -28,6 +28,7 @@ You need Windows 10 or 11, [Node.js 22.13+](https://nodejs.org) and Python 3.10+
 
 ```powershell
 npm ci
+npx install-electron
 pip install -r app/helper/requirements.txt
 npm start
 ```
